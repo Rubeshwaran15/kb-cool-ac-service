@@ -1,6 +1,44 @@
 ﻿import React from "react";
-import { MapPin, Phone, MessageCircle, Mail, Instagram, Facebook, Linkedin } from "lucide-react";
+import { MapPin, Phone, MessageCircle, Mail } from "lucide-react";
 import { BUSINESS_CONFIG, SERVICES_LIST } from "../config/business";
+
+const InstagramLogo = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
+        <stop offset="0%" stopColor="#FDF497" />
+        <stop offset="5%" stopColor="#FDF497" />
+        <stop offset="45%" stopColor="#FD5949" />
+        <stop offset="60%" stopColor="#D6249F" />
+        <stop offset="90%" stopColor="#285AEB" />
+      </radialGradient>
+    </defs>
+    <rect width="24" height="24" rx="6" fill="url(#igGrad)" />
+    <rect x="5" y="5" width="14" height="14" rx="4" stroke="#FFFFFF" strokeWidth="1.8" />
+    <circle cx="12" cy="12" r="3.2" stroke="#FFFFFF" strokeWidth="1.8" />
+    <circle cx="16.3" cy="7.7" r="1.05" fill="#FFFFFF" />
+  </svg>
+);
+
+const FacebookLogo = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect width="24" height="24" rx="6" fill="#1877F2" />
+    <path
+      d="M15.7 12.8L16.2 9.8H13.3V7.85C13.3 7.03 13.7 6.23 14.99 6.23H16.3V3.68C16.3 3.68 15.11 3.48 13.97 3.48C11.59 3.48 10.04 4.92 10.04 7.53V9.8H7.38V12.8H10.04V20.06C10.57 20.14 11.12 20.19 11.67 20.19C12.22 20.19 12.77 20.14 13.3 20.06V12.8H15.7Z"
+      fill="#FFFFFF"
+    />
+  </svg>
+);
+
+const LinkedInLogo = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect width="24" height="24" rx="5" fill="#0A66C2" />
+    <path
+      d="M7.5 10.2V18.2H4.9V10.2H7.5ZM6.2 6.1C7.05 6.1 7.6 6.66 7.6 7.4C7.6 8.12 7.05 8.7 6.18 8.7H6.16C5.33 8.7 4.78 8.12 4.78 7.4C4.78 6.66 5.35 6.1 6.2 6.1ZM19.2 13.55V18.2H16.6V13.86C16.6 12.77 16.21 12.02 15.23 12.02C14.48 12.02 14.04 12.52 13.84 13.01C13.77 13.18 13.75 13.43 13.75 13.68V18.2H11.15C11.15 18.2 11.18 10.9 11.15 10.2H13.75V11.34C14.1 10.8 14.72 10.02 16.09 10.02C17.8 10.02 19.2 11.14 19.2 13.55Z"
+      fill="#FFFFFF"
+    />
+  </svg>
+);
 
 export default function Footer() {
   return (
@@ -34,7 +72,7 @@ export default function Footer() {
               }}
             >
               <img
-                src="/images/kb-cool-logo.jpg?v=3"
+                src="/images/kb-cool-logo.png"
                 alt="KB COOL AC SERVICE"
                 style={{ height: 52, width: "auto", objectFit: "contain" }}
               />
@@ -46,7 +84,7 @@ export default function Footer() {
               Professional AC installation, servicing, jet wash deep cleaning, gas charging and repair across Chennai, Tamil Nadu.
             </p>
 
-            {/* Instagram & Facebook Icons (Ready for account links once created) */}
+            {/* Original Colored Instagram & Facebook Logos (Ready for href once accounts are created) */}
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginTop: "1rem" }}>
               <span
                 title="Instagram (Coming Soon)"
@@ -60,11 +98,10 @@ export default function Footer() {
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#EAFBFD",
                   cursor: "default"
                 }}
               >
-                <Instagram size={18} />
+                <InstagramLogo />
               </span>
               <span
                 title="Facebook (Coming Soon)"
@@ -78,11 +115,10 @@ export default function Footer() {
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#EAFBFD",
                   cursor: "default"
                 }}
               >
-                <Facebook size={18} />
+                <FacebookLogo />
               </span>
             </div>
           </div>
@@ -197,7 +233,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Copyright + Developer Credit & LinkedIn Reach Out */}
+        {/* Copyright + Developer Credit & Original LinkedIn Logo */}
         <div
           style={{
             paddingTop: "1.75rem",
@@ -223,17 +259,17 @@ export default function Footer() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.4rem",
+                gap: "0.45rem",
                 padding: "0.32rem 0.75rem",
                 borderRadius: 8,
-                background: "rgba(7, 157, 184, 0.22)",
+                background: "rgba(255, 255, 255, 0.12)",
                 border: "1px solid rgba(55, 197, 213, 0.5)",
-                color: "#37C5D5",
+                color: "#FFFFFF",
                 fontWeight: 700,
                 fontSize: "0.78rem"
               }}
             >
-              <Linkedin size={14} />
+              <LinkedInLogo />
               <span>Reach Out on LinkedIn</span>
             </a>
           </div>

@@ -20,7 +20,7 @@ export const BUSINESS_CONFIG = {
     facebook: ""   // Add URL once Facebook page is created
   },
   developer: {
-    name: "Rubeshwaran M",
+    name: "Rubeshwaran M B.Tech.,",
     linkedinUrl: "https://www.linkedin.com/in/rubesh-manogar"
   },
   inspectionCharge: "Starting from ₹200",

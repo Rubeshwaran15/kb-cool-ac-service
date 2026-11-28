@@ -8,8 +8,6 @@ export default function About() {
     { label: "Residential and commercial services", icon: CheckCircle2 },
     { label: "Customer-focused approach", icon: CheckCircle2 },
     { label: "Reliable service support", icon: CheckCircle2 },
-    { label: "Doorstep Service in 1 Hr", icon: Clock },
-    { label: "180 Days Warranty", icon: ShieldCheck }
   ];
 
   return (
