@@ -1,7 +1,7 @@
-// Centralized Reusable Business Configuration for KB COOL AC SERVICE
 export const BUSINESS_CONFIG = {
   businessName: "KB COOL AC SERVICE",
-  location: "Chennai, Tamil Nadu, India.",
+  location: "No. 15/57, Perumal Kovil Street, Nerkundram, Chennai - 600107",
+  address: "No. 15/57, Perumal Kovil Street, Nerkundram, Chennai - 600107",
   city: "Chennai",
   state: "Tamil Nadu",
   tagline: "Keeping Chennai Cool, One Service at a Time.",
@@ -12,6 +12,17 @@ export const BUSINESS_CONFIG = {
   contactNumberTel: "+919600991432",
   whatsappDisplay: "+91 96009 91432",
   whatsappNumber: "919600991432",
+  email: "kbcoolacservice@gmail.com",
+  mapEmbedUrl: "https://maps.google.com/maps?q=13.068972,80.183472&z=16&output=embed",
+  mapDirectUrl: "https://www.google.com/maps?q=13.068972,80.183472",
+  social: {
+    instagram: "", // Add URL once Instagram account is created
+    facebook: ""   // Add URL once Facebook page is created
+  },
+  developer: {
+    name: "Rubeshwaran M",
+    linkedinUrl: "https://www.linkedin.com/in/rubesh-manogar"
+  },
   inspectionCharge: "Starting from ₹200",
   inspectionHighlight: "AC Inspection Charge: ₹200 onwards.",
   inspectionSupportingText:

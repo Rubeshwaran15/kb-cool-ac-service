@@ -1,13 +1,15 @@
 import React from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Clock, ShieldCheck } from "lucide-react";
 import { BUSINESS_CONFIG } from "../config/business";
 
 export default function About() {
   const highlights = [
-    "Professional AC solutions",
-    "Residential and commercial services",
-    "Customer-focused approach",
-    "Reliable service support"
+    { label: "Professional AC solutions", icon: CheckCircle2 },
+    { label: "Residential and commercial services", icon: CheckCircle2 },
+    { label: "Customer-focused approach", icon: CheckCircle2 },
+    { label: "Reliable service support", icon: CheckCircle2 },
+    { label: "Doorstep Service in 1 Hr", icon: Clock },
+    { label: "180 Days Warranty", icon: ShieldCheck }
   ];
 
   return (
@@ -51,16 +53,19 @@ export default function About() {
               marginTop: "1.5rem"
             }}
           >
-            {highlights.map((item) => (
-              <div
-                key={item}
-                className="card"
-                style={{ padding: "0.9rem 1rem", display: "flex", alignItems: "center", gap: "0.65rem" }}
-              >
-                <CheckCircle2 size={20} color="#079DB8" />
-                <span style={{ fontWeight: 700, fontSize: "0.92rem" }}>{item}</span>
-              </div>
-            ))}
+            {highlights.map((item) => {
+              const IconComp = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className="card"
+                  style={{ padding: "0.9rem 1rem", display: "flex", alignItems: "center", gap: "0.65rem" }}
+                >
+                  <IconComp size={20} color="#079DB8" style={{ flexShrink: 0 }} />
+                  <span style={{ fontWeight: 700, fontSize: "0.92rem" }}>{item.label}</span>
+                </div>
+              );
+            })}
           </div>
 
           <div style={{ marginTop: "1.5rem" }}>

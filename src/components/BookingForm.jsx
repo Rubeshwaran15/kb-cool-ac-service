@@ -42,7 +42,7 @@ export default function BookingForm({ preselectedService }) {
     setErrorMsg("");
 
     if (!formData.customerName.trim()) {
-      setErrorMsg("Please enter your Customer Name.");
+      setErrorMsg("Please enter your Name.");
       return;
     }
     if (!isValidIndianMobile(formData.mobileNumber)) {
