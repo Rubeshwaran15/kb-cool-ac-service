@@ -1,5 +1,5 @@
 import React from "react";
-import { MessageCircle } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { openDirectWhatsAppChat } from "../utils/whatsapp";
 
 export default function FloatingWhatsApp() {
@@ -8,10 +8,11 @@ export default function FloatingWhatsApp() {
       type="button"
       className="floating-whatsapp"
       onClick={() => openDirectWhatsAppChat()}
-      aria-label="Chat with KB COOL AC SERVICE on WhatsApp"
+      aria-label="WhatsApp Us at +91 96009 91432"
+      title="WhatsApp Us"
     >
-      <MessageCircle size={22} />
-      <span>WhatsApp Us</span>
+      <WhatsAppIcon size={24} />
+      <span className="floating-whatsapp-label">WhatsApp Us</span>
     </button>
   );
 }

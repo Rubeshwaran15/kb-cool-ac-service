@@ -46,7 +46,7 @@ export default function Footer() {
       style={{
         background: "#163D4B",
         color: "#FFFFFF",
-        padding: "4rem 0 2.5rem",
+        padding: "2.5rem 0 1.65rem",
         borderTop: "4px solid #079DB8"
       }}
     >
@@ -56,7 +56,7 @@ export default function Footer() {
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
             gap: "2.5rem",
-            paddingBottom: "2.5rem",
+            paddingBottom: "1.65rem",
             borderBottom: "1px solid rgba(255, 255, 255, 0.12)"
           }}
         >
@@ -132,7 +132,7 @@ export default function Footer() {
               <li><a href="#home">Home</a></li>
               <li><a href="#about">About Us</a></li>
               <li><a href="#services">Our Services</a></li>
-              <li><a href="#pricing">Pricing (₹200+)</a></li>
+              <li><a href="#pricing">Pricing</a></li>
               <li><a href="#booking">Book AC Service</a></li>
               <li><a href="#reviews">Reviews</a></li>
               <li><a href="#faq">FAQ</a></li>
@@ -194,7 +194,7 @@ export default function Footer() {
               </p>
             </div>
 
-            {/* Small Google Map Box (13°04'08.3"N 80°11'00.5"E) */}
+            {/* Small Google Map Box (13Â°04'08.3"N 80Â°11'00.5"E) */}
             <div
               style={{
                 marginTop: "0.95rem",
@@ -227,8 +227,7 @@ export default function Footer() {
                   background: "#0E2933"
                 }}
               >
-                Open Location in Google Maps →
-              </a>
+                Open Location in Google Maps &rarr;</a>
             </div>
           </div>
         </div>
@@ -236,7 +235,7 @@ export default function Footer() {
         {/* Copyright + Developer Credit & Original LinkedIn Logo */}
         <div
           style={{
-            paddingTop: "1.75rem",
+            paddingTop: "1.25rem",
             textAlign: "center",
             fontSize: "0.85rem",
             color: "#EAFBFD",
@@ -249,7 +248,7 @@ export default function Footer() {
           <div>{BUSINESS_CONFIG.copyright}</div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", flexWrap: "wrap", gap: "0.65rem", fontSize: "0.82rem", color: "#EAFBFD" }}>
             <span>
-              Created by <strong style={{ color: "#FFFFFF" }}>{BUSINESS_CONFIG.developer.name}</strong>
+              Crafted by <strong style={{ color: "#FFFFFF" }}>{BUSINESS_CONFIG.developer.name}</strong>
             </span>
             <span style={{ opacity: 0.5 }}>|</span>
             <a

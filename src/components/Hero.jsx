@@ -14,7 +14,7 @@ export default function Hero() {
       }}
     >
       <div className="container grid-2">
-        {/* Left Column — Starts cleanly at top */}
+        {/* Left Column â€” Starts cleanly at top */}
         <div>
           <span
             style={{
@@ -46,25 +46,25 @@ export default function Hero() {
             {BUSINESS_CONFIG.heroDescription}
           </p>
 
-          {/* Inspection Charge Banner (Clean pill without cramped box icon) */}
+          {/* Inspection Charge Banner */}
           <div
             style={{
               display: "inline-flex",
               flexWrap: "wrap",
               alignItems: "center",
-              gap: "0.65rem",
+              gap: "0.6rem",
               background: "#EAFBFD",
               border: "1px solid #37C5D5",
-              padding: "0.75rem 1.25rem",
+              padding: "0.8rem 1.25rem",
               borderRadius: 14,
               marginTop: "1.1rem"
             }}
           >
             <strong style={{ color: "#079DB8", fontSize: "1.02rem" }}>
-              Inspection Charges Starting at ₹200
+              Inspection Charges Starting at &#8377;200
             </strong>
-            <span style={{ color: "#163D4B", fontSize: "0.86rem", fontWeight: 500 }}>
-              • Upfront quote before any repair work begins
+            <span style={{ color: "#163D4B", fontSize: "0.88rem", fontWeight: 500 }}>
+              &bull; Upfront quote before any repair work begins
             </span>
           </div>
 
@@ -108,7 +108,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column — Top-aligned with left column */}
+        {/* Right Column â€” Top-aligned with left column */}
         <div>
           <div className="card" style={{ borderRadius: 24, border: "4px solid #FFFFFF" }}>
             <img

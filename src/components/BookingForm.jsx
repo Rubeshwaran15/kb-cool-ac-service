@@ -1,10 +1,13 @@
-import React, { useState, useEffect } from "react";
-import { Send, AlertCircle, Phone, MessageCircle } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import { Send, AlertCircle, Phone } from "lucide-react";
 import { BUSINESS_CONFIG, SERVICES_LIST } from "../config/business";
+import WhatsAppIcon from "./WhatsAppIcon";
 import {
+  FIELD_LIMITS,
   openBookingWhatsApp,
   openDirectWhatsAppChat,
-  isValidIndianMobile
+  isValidIndianMobile,
+  isAllowedService
 } from "../utils/whatsapp";
 
 export default function BookingForm({ preselectedService }) {
@@ -16,10 +19,12 @@ export default function BookingForm({ preselectedService }) {
     acBrand: "",
     acType: "Split AC",
     preferredDate: "",
-    problemDescription: ""
+    problemDescription: "",
+    website: "" // Honeypot field for basic automated bot deterrence
   });
 
   const [errorMsg, setErrorMsg] = useState("");
+  const lastSubmitRef = useRef(0);
 
   useEffect(() => {
     if (preselectedService) {
@@ -30,7 +35,7 @@ export default function BookingForm({ preselectedService }) {
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === "mobileNumber") {
-      const cleaned = value.replace(/\D/g, "").slice(0, 10);
+      const cleaned = value.replace(/\D/g, "").slice(0, FIELD_LIMITS.mobileNumber);
       setFormData((prev) => ({ ...prev, mobileNumber: cleaned }));
     } else {
       setFormData((prev) => ({ ...prev, [name]: value }));
@@ -41,24 +46,39 @@ export default function BookingForm({ preselectedService }) {
     e.preventDefault();
     setErrorMsg("");
 
-    if (!formData.customerName.trim()) {
-      setErrorMsg("Please enter your Name.");
+    // Honeypot check (bots that fill hidden fields are silently ignored)
+    if (formData.website.trim() !== "") return;
+
+    // 5-second client-side submit cooldown
+    const now = Date.now();
+    if (now - lastSubmitRef.current < 5000) {
+      setErrorMsg("Please wait a few seconds before submitting another booking request.");
+      return;
+    }
+
+    if (!formData.customerName.trim() || formData.customerName.trim().length < 2) {
+      setErrorMsg("Please enter Your Name");
       return;
     }
     if (!isValidIndianMobile(formData.mobileNumber)) {
       setErrorMsg("Please enter a valid 10-digit Indian mobile number (starting with 6-9).");
       return;
     }
-    if (!formData.serviceLocation.trim()) {
+    if (!formData.serviceLocation.trim() || formData.serviceLocation.trim().length < 3) {
       setErrorMsg("Please enter your Service Location in Chennai.");
       return;
     }
-    if (!formData.selectedService) {
-      setErrorMsg("Please select an AC Service.");
+    if (!isAllowedService(formData.selectedService)) {
+      setErrorMsg("Please select a valid AC Service from the list.");
       return;
     }
 
-    openBookingWhatsApp(formData);
+    try {
+      lastSubmitRef.current = now;
+      openBookingWhatsApp(formData);
+    } catch {
+      setErrorMsg("Unable to open WhatsApp right now. Please call 96009 91432 directly.");
+    }
   };
 
   return (
@@ -70,14 +90,16 @@ export default function BookingForm({ preselectedService }) {
             Book Your AC Service in Chennai
           </h2>
           <p style={{ color: "#647B85", marginTop: "0.5rem" }}>
-            Fill in your details below and click <strong>Send Booking via WhatsApp</strong> to send your service request directly to <strong>{BUSINESS_CONFIG.whatsappDisplay}</strong>.
+            Fill in your details below and click <strong>Send Booking via WhatsApp</strong> to send your request directly to{" "}
+            <strong style={{ whiteSpace: "nowrap" }}>{BUSINESS_CONFIG.whatsappDisplay}</strong>.
           </p>
         </div>
 
         <div className="grid-2" style={{ alignItems: "start" }}>
-          <form onSubmit={handleSubmit} className="card" style={{ padding: "2rem" }} noValidate>
+          <form onSubmit={handleSubmit} className="card booking-form-card" noValidate>
             {errorMsg && (
               <div
+                role="alert"
                 style={{
                   background: "#FEF2F2",
                   border: "1px solid #FECACA",
@@ -92,10 +114,24 @@ export default function BookingForm({ preselectedService }) {
                   fontWeight: 600
                 }}
               >
-                <AlertCircle size={18} />
+                <AlertCircle size={18} style={{ flexShrink: 0 }} />
                 <span>{errorMsg}</span>
               </div>
             )}
+
+            {/* Hidden Honeypot Input */}
+            <div style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.website}
+                onChange={handleChange}
+              />
+            </div>
 
             <div className="form-group">
               <label className="form-label" htmlFor="customerName">
@@ -105,6 +141,8 @@ export default function BookingForm({ preselectedService }) {
                 id="customerName"
                 name="customerName"
                 type="text"
+                maxLength={FIELD_LIMITS.customerName}
+                autoComplete="name"
                 className="form-control"
                 placeholder="Enter your full name"
                 value={formData.customerName}
@@ -121,7 +159,9 @@ export default function BookingForm({ preselectedService }) {
                 id="mobileNumber"
                 name="mobileNumber"
                 type="tel"
-                maxLength={10}
+                inputMode="numeric"
+                maxLength={FIELD_LIMITS.mobileNumber}
+                autoComplete="tel-national"
                 className="form-control"
                 placeholder="9876543210"
                 value={formData.mobileNumber}
@@ -138,8 +178,9 @@ export default function BookingForm({ preselectedService }) {
                 id="serviceLocation"
                 name="serviceLocation"
                 type="text"
+                maxLength={FIELD_LIMITS.serviceLocation}
                 className="form-control"
-                placeholder="e.g. Anna Nagar, Velachery, T. Nagar, Chennai"
+                placeholder="e.g. Anna Nagar, Velachery, Chennai"
                 value={formData.serviceLocation}
                 onChange={handleChange}
                 required
@@ -167,7 +208,7 @@ export default function BookingForm({ preselectedService }) {
               </select>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+            <div className="booking-row-2">
               <div className="form-group">
                 <label className="form-label" htmlFor="acBrand">
                   AC Brand (Optional)
@@ -176,6 +217,7 @@ export default function BookingForm({ preselectedService }) {
                   id="acBrand"
                   name="acBrand"
                   type="text"
+                  maxLength={FIELD_LIMITS.acBrand}
                   className="form-control"
                   placeholder="e.g. LG, Daikin, Voltas"
                   value={formData.acBrand}
@@ -225,6 +267,7 @@ export default function BookingForm({ preselectedService }) {
                 id="problemDescription"
                 name="problemDescription"
                 rows={3}
+                maxLength={FIELD_LIMITS.problemDescription}
                 className="form-control"
                 placeholder="Describe any issue (e.g. AC is not cooling properly)..."
                 value={formData.problemDescription}
@@ -232,22 +275,15 @@ export default function BookingForm({ preselectedService }) {
               />
             </div>
 
-            <button type="submit" className="btn btn-primary" style={{ width: "100%", padding: "1rem" }}>
-              <Send size={18} />
+            <button type="submit" className="btn btn-whatsapp" style={{ width: "100%", padding: "1rem" }}>
+              <WhatsAppIcon size={20} />
               <span>Send Booking via WhatsApp</span>
             </button>
           </form>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-            <div
-              className="card"
-              style={{
-                background: "#163D4B",
-                color: "#FFFFFF",
-                padding: "2rem"
-              }}
-            >
-              <span style={{ color: "#37C5D5", fontSize: "0.78rem", fontWeight: 700, textTransform: "uppercase" }}>
+            <div className="card" style={{ background: "#163D4B", color: "#FFFFFF", padding: "2rem" }}>
+              <span style={{ color: "#37C5D5", fontSize: "0.78rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.14em" }}>
                 Simple &amp; Fast Process
               </span>
               <h3 style={{ color: "#FFFFFF", fontSize: "1.35rem", fontWeight: 800, marginTop: "0.35rem" }}>
@@ -263,7 +299,8 @@ export default function BookingForm({ preselectedService }) {
                 <div>
                   <strong style={{ color: "#37C5D5" }}>02. Click "Send Booking via WhatsApp"</strong>
                   <p style={{ fontSize: "0.88rem", color: "#EAFBFD", opacity: 0.85 }}>
-                    Your booking details automatically open in WhatsApp addressed to {BUSINESS_CONFIG.whatsappDisplay}.
+                    Your booking details automatically open in WhatsApp addressed to{" "}
+                    <span style={{ whiteSpace: "nowrap" }}>{BUSINESS_CONFIG.whatsappDisplay}</span>.
                   </p>
                 </div>
                 <div>
@@ -282,14 +319,14 @@ export default function BookingForm({ preselectedService }) {
               <p style={{ fontSize: "0.88rem", color: "#647B85", marginTop: "0.35rem" }}>
                 Call our team directly or start a quick WhatsApp conversation anytime.
               </p>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginTop: "1rem" }}>
+              <div className="booking-row-2" style={{ marginTop: "1rem" }}>
                 <a href={`tel:${BUSINESS_CONFIG.contactNumberTel}`} className="btn btn-outline">
                   <Phone size={16} color="#079DB8" />
                   <span>{BUSINESS_CONFIG.contactNumberDisplay}</span>
                 </a>
-                <button type="button" onClick={() => openDirectWhatsAppChat()} className="btn btn-primary">
-                  <MessageCircle size={16} />
-                  <span>WhatsApp</span>
+                <button type="button" onClick={() => openDirectWhatsAppChat()} className="btn btn-whatsapp">
+                  <WhatsAppIcon size={18} />
+                  <span>WhatsApp Us</span>
                 </button>
               </div>
             </div>

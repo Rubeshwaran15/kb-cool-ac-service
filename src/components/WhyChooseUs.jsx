@@ -8,38 +8,30 @@ export default function WhyChooseUs() {
   return (
     <section id="why-choose-us" className="section-padding section-alt">
       <div className="container">
-        <div style={{ textAlign: "center", maxWidth: 680, margin: "0 auto" }}>
-          <span className="badge-aqua">Why Choose Us</span>
-          <h2 style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 800, marginTop: "0.75rem" }}>
-            Why Choose KB COOL AC SERVICE
-          </h2>
+        <div className="editorial-section-header">
+          <span className="editorial-kicker">Why Choose Us</span>
+          <h2 className="editorial-heading">Why Choose KB Cool AC Service.</h2>
+          <p className="editorial-subtitle">
+            Dependable workmanship, transparent inspection pricing, and fast doorstep response across Chennai.
+          </p>
         </div>
 
-        <div className="features-grid">
+        <div className="editorial-grid-3">
           {WHY_CHOOSE_FEATURES.map((feat, idx) => {
             const IconComponent = ICONS[idx % ICONS.length];
             return (
-              <div key={feat.id} className="card" style={{ padding: "1.75rem" }}>
-                <div
-                  style={{
-                    width: 48,
-                    height: 48,
-                    borderRadius: 14,
-                    background: "#EAFBFD",
-                    color: "#079DB8",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    marginBottom: "1rem"
-                  }}
-                >
-                  <IconComponent size={24} />
+              <article key={feat.id} className="editorial-card">
+                <div className="editorial-card-head">
+                  <span className="editorial-index">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div className="editorial-icon-badge">
+                    <IconComponent size={20} color="#079DB8" />
+                  </div>
                 </div>
-                <h3 style={{ fontSize: "1.15rem", fontWeight: 800 }}>{feat.title}</h3>
-                <p style={{ color: "#647B85", marginTop: "0.45rem", fontSize: "0.94rem" }}>
-                  {feat.description}
-                </p>
-              </div>
+                <h3 className="editorial-card-title">{feat.title}</h3>
+                <p className="editorial-card-text">{feat.description}</p>
+              </article>
             );
           })}
         </div>

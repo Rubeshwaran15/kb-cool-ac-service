@@ -1,6 +1,7 @@
-﻿import React, { useState } from "react";
-import { Phone, MessageCircle, Menu, X } from "lucide-react";
+import React, { useState } from "react";
+import { Phone, Menu, X } from "lucide-react";
 import { BUSINESS_CONFIG } from "../config/business";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { openDirectWhatsAppChat } from "../utils/whatsapp";
 
 export default function Navbar() {
@@ -20,15 +21,15 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        {/* Left: Uploaded KB COOL AC SERVICE Logo in Brand Palette */}
         <a href="#home" className="navbar-logo" aria-label="KB COOL AC SERVICE Home">
           <img
-            src="/images/kb-cool-logo.png?v=3"
+            src="/images/kb-cool-logo.png"
             alt="KB COOL AC SERVICE Logo"
+            width="120"
+            height="56"
           />
         </a>
 
-        {/* Center: Desktop Navigation Links (Never wraps onto 2 lines) */}
         <ul className="nav-links">
           {navItems.map((item) => (
             <li key={item.href}>
@@ -37,36 +38,34 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Right: Desktop Call & WhatsApp Buttons */}
         <div className="nav-actions nav-actions-desktop">
           <a
             href={`tel:${BUSINESS_CONFIG.contactNumberTel}`}
             className="btn btn-outline"
-            style={{ padding: "0.6rem 1.05rem", fontSize: "0.88rem" }}
+            style={{ padding: "0.58rem 1rem", fontSize: "0.86rem" }}
           >
-            <Phone size={16} color="#079DB8" />
+            <Phone size={15} color="#079DB8" />
             <span>{BUSINESS_CONFIG.contactNumberDisplay}</span>
           </a>
           <button
             type="button"
             onClick={() => openDirectWhatsAppChat()}
-            className="btn btn-primary"
-            style={{ padding: "0.6rem 1.15rem", fontSize: "0.88rem" }}
+            className="btn btn-whatsapp"
+            style={{ padding: "0.58rem 1.1rem", fontSize: "0.86rem" }}
           >
-            <MessageCircle size={16} />
-            <span>WhatsApp</span>
+            <WhatsAppIcon size={17} />
+            <span>WhatsApp Us</span>
           </button>
         </div>
 
-        {/* Tablet & Mobile Actions */}
         <div className="mobile-actions">
           <button
             type="button"
             onClick={() => openDirectWhatsAppChat()}
-            className="btn btn-primary"
-            style={{ padding: "0.5rem 0.85rem", fontSize: "0.8rem" }}
+            className="btn btn-whatsapp"
+            style={{ padding: "0.48rem 0.85rem", fontSize: "0.8rem" }}
           >
-            <MessageCircle size={15} />
+            <WhatsAppIcon size={16} />
             <span>WhatsApp</span>
           </button>
           <button
@@ -74,18 +73,18 @@ export default function Navbar() {
             className="mobile-toggle"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle Menu"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
-      {/* Tablet & Mobile Dropdown Drawer */}
       {mobileOpen && (
         <div
           style={{
             background: "#FFFFFF",
-            borderTop: "1px solid #DCECEF",
+            borderTop: "1px solid rgba(22, 61, 75, 0.1)",
             padding: "1rem 1.25rem",
             boxShadow: "0 12px 24px rgba(22, 61, 75, 0.08)"
           }}
@@ -98,7 +97,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 style={{
                   padding: "0.65rem 0.85rem",
-                  borderRadius: 10,
+                  borderRadius: 12,
                   background: "#EAFBFD",
                   fontWeight: 600,
                   fontSize: "0.9rem",
@@ -114,9 +113,9 @@ export default function Navbar() {
               <Phone size={16} color="#079DB8" />
               <span>{BUSINESS_CONFIG.contactNumberDisplay}</span>
             </a>
-            <button type="button" onClick={() => openDirectWhatsAppChat()} className="btn btn-primary">
-              <MessageCircle size={16} />
-              <span>WhatsApp</span>
+            <button type="button" onClick={() => openDirectWhatsAppChat()} className="btn btn-whatsapp">
+              <WhatsAppIcon size={17} />
+              <span>WhatsApp Us</span>
             </button>
           </div>
         </div>
