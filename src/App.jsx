@@ -12,6 +12,7 @@ import FAQ from "./components/FAQ";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
+import BookingPopupModal from "./components/BookingPopupModal";
 import ScrollReveal from "./components/ScrollReveal";
 
 export default function App() {
@@ -66,6 +67,7 @@ export default function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <BookingPopupModal />
     </MotionConfig>
   );
 }
