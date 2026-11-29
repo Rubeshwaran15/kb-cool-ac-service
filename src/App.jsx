@@ -52,7 +52,7 @@ export default function App() {
       <Navbar />
       <main>
         {/* Hero stays instant above the fold for fast load */}
-        <Hero />
+        <ScrollReveal immediate><Hero /></ScrollReveal>
 
         {/* Each section smoothly glides upward on scroll */}
         <ScrollReveal><About /></ScrollReveal>
