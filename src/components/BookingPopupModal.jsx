@@ -26,7 +26,7 @@ export default function BookingPopupModal() {
     problemDescription: ""
   });
 
-  // Trigger once per session after user starts scrolling (~320px)
+    // Trigger once per session 7 seconds after the user starts scrolling
   useEffect(() => {
     try {
       if (sessionStorage.getItem(SESSION_KEY) === "1") return;
@@ -34,19 +34,27 @@ export default function BookingPopupModal() {
       // Ignore storage restrictions
     }
 
+    let timerId = null;
+
     const handleScroll = () => {
-      if (window.scrollY > 320) { setTimeout(() => setIsOpen(true), 180);
-        try {
-          sessionStorage.setItem(SESSION_KEY, "1");
-        } catch {
-          // Ignore
-        }
+      if (window.scrollY > 40) {
         window.removeEventListener("scroll", handleScroll);
+        timerId = setTimeout(() => {
+          setIsOpen(true);
+          try {
+            sessionStorage.setItem(SESSION_KEY, "1");
+          } catch {
+            // Ignore
+          }
+        }, 7000);
       }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (timerId) clearTimeout(timerId);
+    };
   }, []);
 
   // Close on Escape key
