@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { MapPin, Phone, MessageCircle, Mail } from "lucide-react";
 import { BUSINESS_CONFIG, SERVICES_LIST } from "../config/business";
 
@@ -72,7 +72,7 @@ export default function Footer() {
               }}
             >
               <img
-                src="/images/kb-cool-logo.png"
+                src="/images/kb-cool-logo.png?v=4"
                 alt="KB COOL AC SERVICE"
                 style={{ height: 52, width: "auto", objectFit: "contain" }}
               />
