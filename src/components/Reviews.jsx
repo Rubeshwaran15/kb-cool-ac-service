@@ -93,10 +93,6 @@ export default function Reviews() {
             </article>
           ))}
         </div>
-
-        <p className="carousel-hint">
-          Swipe horizontally or use arrows to read all {CUSTOMER_REVIEWS.length} customer reviews.
-        </p>
       </div>
     </section>
   );

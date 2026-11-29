@@ -130,10 +130,6 @@ export default function Services({ onSelectService }) {
           ))}
         </div>
 
-        <p className="carousel-hint">
-          Swipe horizontally on mobile or use arrow buttons / keyboard arrows to browse all {filteredServices.length} services.
-        </p>
-
         {/* Accessible Service Detail Modal */}
         {modalService && (
           <div
