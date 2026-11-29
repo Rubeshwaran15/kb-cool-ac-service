@@ -11,7 +11,7 @@
   --darker-navy: #0E2933;
   --text-grey: #5B727C;
   --light-border: rgba(22, 61, 75, 0.11);
-  --font-brand: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-brand: 'Exo 2', system-ui, -apple-system, sans-serif;
   --radius-card: 24px;
   --radius-btn: 999px;
   --shadow-soft: 0 12px 32px -8px rgba(22, 61, 75, 0.08);
@@ -854,4 +854,19 @@ input[type="date"]::-webkit-datetime-edit {
   .hero-trust-card {
     padding: 0.7rem 0.95rem;
   }
+}
+
+/* BMW-Style Typography Contrast: Crisp 700 Headings + Sleek 300 Body */
+body {
+  font-weight: 300;
+}
+h1, h2, h3, h4, .editorial-heading, .btn {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+p, .editorial-subtitle, .editorial-card-text, .service-card-desc, .review-quote {
+  font-weight: 300;
+}
+button, input, select, textarea {
+  font-family: inherit;
 }
