@@ -233,8 +233,8 @@ export const WHY_CHOOSE_FEATURES = [
   },
   {
     id: 5,
-    title: "Customer Satisfaction",
-    description: "Focus on reliable service and quality workmanship."
+    title: "180 Days Warranty",
+    description: "Reliable AC repair and service backed by a 180-day service warranty for peace of mind."
   },
   {
     id: 6,

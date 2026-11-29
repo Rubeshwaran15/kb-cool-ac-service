@@ -807,3 +807,51 @@ input[type="date"]::-webkit-datetime-edit {
     transition-duration: 0.01ms !important;
   }
 }
+/* Hero CTA & Trust Pills — Clean Mobile & Desktop Alignment */
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.hero-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
+.hero-trust-card {
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 16px;
+}
+
+.hero-trust-card strong {
+  font-size: 0.83rem;
+  line-height: 1.3;
+  color: var(--deep-navy);
+}
+
+@media (max-width: 640px) {
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+  .hero-cta-row .btn {
+    width: 100%;
+    padding: 0.72rem 0.6rem;
+    font-size: 0.82rem;
+  }
+  .hero-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+  .hero-trust-card {
+    padding: 0.7rem 0.95rem;
+  }
+}

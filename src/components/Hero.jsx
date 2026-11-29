@@ -1,6 +1,7 @@
 import React from "react";
-import { ShieldCheck, UserCheck, Tag, Calendar, MessageCircle, Phone } from "lucide-react";
+import { ShieldCheck, UserCheck, Tag, Calendar, Phone } from "lucide-react";
 import { BUSINESS_CONFIG } from "../config/business";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { openDirectWhatsAppChat } from "../utils/whatsapp";
 
 export default function Hero() {
@@ -8,13 +9,13 @@ export default function Hero() {
     <section
       id="home"
       style={{
-        padding: "2.75rem 0 3.75rem",
+        padding: "2rem 0 2.75rem",
         background: "linear-gradient(180deg, #EAFBFD 0%, #FFFFFF 100%)",
         borderBottom: "1px solid #DCECEF"
       }}
     >
       <div className="container grid-2">
-        {/* Left Column â€” Starts cleanly at top */}
+        {/* Left Column */}
         <div>
           <span
             style={{
@@ -68,8 +69,8 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* Primary CTA Buttons */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", marginTop: "1.25rem" }}>
+          {/* Primary CTA Buttons (Evenly aligned on Mobile & Desktop) */}
+          <div className="hero-cta-row">
             <a href="#booking" className="btn btn-primary">
               <Calendar size={18} />
               <span>Book AC Service</span>
@@ -79,36 +80,31 @@ export default function Hero() {
               onClick={() => openDirectWhatsAppChat()}
               className="btn btn-outline"
             >
-              <MessageCircle size={18} color="#079DB8" />
+              <span style={{ color: "#25D366", display: "inline-flex" }}>
+                <WhatsAppIcon size={18} />
+              </span>
               <span>Chat on WhatsApp</span>
             </button>
           </div>
 
-          {/* Three Trust Highlights */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(165px, 1fr))",
-              gap: "0.75rem",
-              marginTop: "1.35rem"
-            }}
-          >
-            <div className="card" style={{ padding: "0.8rem 0.9rem", display: "flex", alignItems: "center", gap: "0.55rem" }}>
+          {/* Three Trust Highlights (Zero clipping on mobile!) */}
+          <div className="hero-trust-grid">
+            <div className="card hero-trust-card">
               <ShieldCheck size={19} color="#079DB8" style={{ flexShrink: 0 }} />
-              <strong style={{ fontSize: "0.84rem", whiteSpace: "nowrap" }}>Professional AC Service</strong>
+              <strong>Professional AC Service</strong>
             </div>
-            <div className="card" style={{ padding: "0.8rem 0.9rem", display: "flex", alignItems: "center", gap: "0.55rem" }}>
+            <div className="card hero-trust-card">
               <UserCheck size={19} color="#079DB8" style={{ flexShrink: 0 }} />
-              <strong style={{ fontSize: "0.84rem", whiteSpace: "nowrap" }}>Reliable Technicians</strong>
+              <strong>Reliable Technicians</strong>
             </div>
-            <div className="card" style={{ padding: "0.8rem 0.9rem", display: "flex", alignItems: "center", gap: "0.55rem" }}>
+            <div className="card hero-trust-card">
               <Tag size={19} color="#079DB8" style={{ flexShrink: 0 }} />
-              <strong style={{ fontSize: "0.84rem", whiteSpace: "nowrap" }}>Affordable Pricing</strong>
+              <strong>Affordable Pricing</strong>
             </div>
           </div>
         </div>
 
-        {/* Right Column â€” Top-aligned with left column */}
+        {/* Right Column */}
         <div>
           <div className="card" style={{ borderRadius: 24, border: "4px solid #FFFFFF" }}>
             <img
