@@ -35,8 +35,7 @@ export default function BookingPopupModal() {
     }
 
     const handleScroll = () => {
-      if (window.scrollY > 320) {
-        setIsOpen(true);
+      if (window.scrollY > 320) { setTimeout(() => setIsOpen(true), 180);
         try {
           sessionStorage.setItem(SESSION_KEY, "1");
         } catch {
@@ -105,7 +104,7 @@ export default function BookingPopupModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => {
             if (e.target === e.currentTarget) setIsOpen(false);
           }}
@@ -122,10 +121,10 @@ export default function BookingPopupModal() {
           }}
         >
           <motion.div
-            initial={{ opacity: 0, y: 36, scale: 0.96 }}
+            initial={{ opacity: 0, y: 48, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: 28, scale: 0.95, transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] } }}
+            transition={{ type: "spring", stiffness: 210, damping: 26, mass: 0.9 }}
             style={{
               background: "#FFFFFF",
               borderRadius: 24,
