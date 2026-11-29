@@ -72,7 +72,7 @@ export default function Footer() {
               }}
             >
               <img
-                src="/images/kb-cool-logo.png?v=4"
+                src="/images/kb-cool-logo.png?v=5"
                 alt="KB COOL AC SERVICE"
                 style={{ height: 52, width: "auto", objectFit: "contain" }}
               />

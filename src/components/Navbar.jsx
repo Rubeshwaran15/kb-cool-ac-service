@@ -23,7 +23,7 @@ export default function Navbar() {
       <div className="container navbar-inner">
         <a href="#home" className="navbar-logo" aria-label="KB COOL AC SERVICE Home">
           <img
-            src="/images/kb-cool-logo.png?v=4"
+            src="/images/kb-cool-logo.png?v=5"
             alt="KB COOL AC SERVICE Logo"
             width="120"
             height="56"
