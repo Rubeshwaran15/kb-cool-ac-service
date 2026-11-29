@@ -121,12 +121,12 @@ export default function BookingPopupModal() {
           }}
         >
           <motion.div
-            initial={{ opacity: 0, y: 48, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 28, scale: 0.95, transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] } }}
-            transition={{ type: "spring", stiffness: 210, damping: 26, mass: 0.9 }}
+            initial={{ opacity: 0, y: 44 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 32, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             style={{
-              background: "#FFFFFF",
+              background: "#FFFFFF", willChange: "transform, opacity",
               borderRadius: 24,
               maxWidth: 440,
               width: "100%",
