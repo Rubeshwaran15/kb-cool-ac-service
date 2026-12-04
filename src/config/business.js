@@ -12,7 +12,7 @@ export const BUSINESS_CONFIG = {
   contactNumberTel: "+919600991432",
   whatsappDisplay: "+91 96009 91432",
   whatsappNumber: "919600991432",
-  email: "kbcoolacservice@gmail.com",
+  email: "kbcoolacservice2027@gmail.com",
   mapEmbedUrl: "https://maps.google.com/maps?q=13.068972,80.183472&z=16&output=embed",
   mapDirectUrl: "https://www.google.com/maps?q=13.068972,80.183472",
   social: {
